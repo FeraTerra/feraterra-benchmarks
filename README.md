@@ -39,7 +39,14 @@ feraterra doctor
 git clone https://github.com/FeraTerra/feraterra-benchmarks.git
 cd feraterra-benchmarks
 
-# Replay the recorded Polymarket news-shock L2 + sweep tape locally on the C++23 FIFO engine:
+# Run the built-in Polymarket news-shock L3 FIFO starter benchmark (free on $0 Hobby):
+feraterra benchmark \
+  --pack polymarket_news_shock \
+  --bot bots/passive_skew_mm.py \
+  --cancel-latency-ms 140 \
+  --html-out starter_report.html
+
+# Or import Tardis.dev CSVs / Hyperliquid S3 l2Book archives & replay deterministically:
 feraterra replay \
   --trace traces/polymarket_fed_cut_shock.trace.jsonl \
   --bot bots/passive_skew_mm.py \
@@ -68,4 +75,5 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 
 - **Website & Pricing:** [https://feraterra.app](https://feraterra.app)
 - **PyPI Package:** [https://pypi.org/project/feraterra/](https://pypi.org/project/feraterra/)
+- **Remote HTTP MCP Server:** `claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`
 - **LLM Manifest:** [https://feraterra.app/llms.txt](https://feraterra.app/llms.txt)
