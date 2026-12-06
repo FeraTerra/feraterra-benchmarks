@@ -78,3 +78,16 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 - **PyPI Package:** [https://pypi.org/project/feraterra/](https://pypi.org/project/feraterra/)
 - **Remote HTTP MCP Server:** `claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`
 - **LLM Manifest:** [https://feraterra.app/llms.txt](https://feraterra.app/llms.txt)
+
+---
+
+## Audit Real Wallets & Sweep Spreads Without Tardis CSVs (`v1.0.3+`)
+
+- **Browser Execution Audit (Hyperliquid `0x` & Polymarket CSV/JSON):** [https://feraterra.app/audit](https://feraterra.app/audit)
+- **CLI Quick Commands:**
+  ```bash
+  feraterra audit 0xYourHyperliquidAddress
+  feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
+  feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
+  feraterra guard --venue hyperliquid --symbols BTC,ETH --port 8087
+  ```
