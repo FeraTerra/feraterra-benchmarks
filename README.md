@@ -2,7 +2,8 @@
 
 [![Fera Terra C++23 CI-Gate Demo](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml)
 [![PyPI version](https://img.shields.io/pypi/v/feraterra?color=10b981&label=PyPI%20feraterra)](https://pypi.org/project/feraterra/)
-[![Live Sandbox](https://img.shields.io/badge/Live_C%2B%2B23_Sandbox-feraterra.app-38bdf8)](https://feraterra.app/#playground)
+[![Live Sandbox](https://img.shields.io/badge/Live_C%2B%2B23_Sandbox-feraterra.app-38bdf8)](https://feraterra.app/tearsheet)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeraTerra/feraterra-benchmarks/blob/main/tardis_hyperliquid_l3_replay.ipynb)
 
 Reproducible order-book execution benchmarks for **Polymarket** (`py-clob-client`), **Hyperliquid** (`hyperliquid-python-sdk`), and Rust/Go/Python market-making bots using **[Fera Terra](https://feraterra.app)** (`pip install feraterra`).
 
