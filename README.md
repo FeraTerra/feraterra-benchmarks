@@ -89,5 +89,5 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
   feraterra audit 0xYourHyperliquidAddress
   feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
   feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
-  feraterra guard --venue hyperliquid --symbols BTC,ETH --port 8087
+  feraterra guard --venue hyperliquid --symbols BTC --port 8087
   ```
