@@ -61,11 +61,11 @@ feraterra replay \
 Point your unmodified `py-clob-client` (Polymarket), `hyperliquid-python-sdk`, Rust, Go, or TypeScript bot at `http://127.0.0.1:8085` (`ws://127.0.0.1:8086/ws`) — zero API keys or wallet private keys required:
 
 ```bash
-# Hyperliquid live BTC & ETH Shadow-CLOB + Diagnostics UI on http://127.0.0.1:8090
-feraterra up --venue hyperliquid --symbols BTC,ETH --cancel-latency-ms 120
+# Hyperliquid live BTC Shadow-CLOB + Diagnostics UI on http://127.0.0.1:8090 ($0 Hobby; pass BTC,ETH,SOL on Pass/Indie/Pro)
+feraterra up --venue hyperliquid --symbols BTC --cancel-latency-ms 120
 
-# Polymarket live top active binary markets
-feraterra up --venue polymarket --auto-top-markets 4 --cancel-latency-ms 140
+# Polymarket live top active binary market ($0 Hobby; pass --auto-top-markets 4 on Pass/Indie/Pro)
+feraterra up --venue polymarket --auto-top-markets 1 --cancel-latency-ms 140
 ```
 
 ---
