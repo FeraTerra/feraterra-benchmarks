@@ -27,6 +27,17 @@ Fera Terra runs a **native C++23 Price-Time FIFO L3 matching engine** alongside 
 
 Try dragging cancellation latency live in your browser at **[https://feraterra.app/#playground](https://feraterra.app/#playground)**.
 
+### Two-Book Polymarket `YES + NO < $1.00` Complement Arbitrage Legging Illusion (`v1.1.1+`)
+
+Naive arbitrage scripts assume both legs fill atomically whenever `ask_YES + ask_NO < $1.00`. Driving two synchronized `BoundedClaim` books inside one shared-clock C++23 `ArenaShadowClob` against `12 ms` competing snipers (`52` steps, `simultaneous_ioc`, `150 bps` min edge):
+
+| Execution Regime | Naive Atomic 2-Leg Sim | Real C++23 L3 Two-Book Engine | Paired vs. Legged Cycles |
+| :--- | :---: | :---: | :---: |
+| **`2 ms` Low-Latency VPS Bot** | `+$4.57` | **`+$4.57`** | `6` paired / `0` legged (`0.0%` fail) |
+| **`35 ms` Retail Cloud Python Bot** | `+$4.57` | **`-$5.43`** (`$10.00` illusion gap) | `0` paired / `6` legged (`100.0%` fail) |
+
+Test two-book arbitrage & live Polymarket / Hyperliquid venue books interactively at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)**.
+
 ---
 
 ## Reproduce Locally in 15 Seconds (`$0` Free Hobby Tier)
@@ -81,13 +92,14 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 
 ---
 
-## Audit Real Wallets & Sweep Spreads Without Tardis CSVs (`v1.0.3+`)
+## Live `0x` Wallet Audit, Closed-Loop Auto-Tuner & Two-Book Arb Simulator (`v1.1.1+`)
 
-- **Browser Execution Audit (Hyperliquid `0x` & Polymarket CSV/JSON):** [https://feraterra.app/audit](https://feraterra.app/audit)
+- **Browser Execution Audit (Hyperliquid & Polymarket `0x` Wallets — Zero Keys):** [https://feraterra.app/audit](https://feraterra.app/audit)
+- **Two-Book Arbitrage & Basis Legging Simulator:** [https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)
 - **CLI Quick Commands:**
   ```bash
-  feraterra audit 0xYourHyperliquidAddress
-  feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
-  feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
+  feraterra audit 0xYourWalletAddress --venue auto
+  feraterra tune 0xYourWalletAddress --venue auto
+  feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 35
   feraterra guard --venue hyperliquid --symbols BTC --port 8087
   ```
