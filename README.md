@@ -92,7 +92,7 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 
 ---
 
-## Live Market Scanner, `0x` Wallet Auto-Tuner & Two-Book Arb Simulator (`v1.2.0+`)
+## Live Market Scanner, `0x` Wallet Auto-Tuner & Two-Book Arb Simulator (`v1.2.1+`)
 
 - **Live L2 Book-Walk Funding Carry & Arbitrage Scanner:** [https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)
 - **Browser Execution Audit (Hyperliquid & Polymarket `0x` Wallets — Zero Keys):** [https://feraterra.app/audit](https://feraterra.app/audit)
