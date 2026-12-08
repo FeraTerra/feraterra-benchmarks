@@ -92,12 +92,14 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 
 ---
 
-## Live `0x` Wallet Audit, Closed-Loop Auto-Tuner & Two-Book Arb Simulator (`v1.1.1+`)
+## Live Market Scanner, `0x` Wallet Auto-Tuner & Two-Book Arb Simulator (`v1.2.0+`)
 
+- **Live L2 Book-Walk Funding Carry & Arbitrage Scanner:** [https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)
 - **Browser Execution Audit (Hyperliquid & Polymarket `0x` Wallets — Zero Keys):** [https://feraterra.app/audit](https://feraterra.app/audit)
 - **Two-Book Arbitrage & Basis Legging Simulator:** [https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)
 - **CLI Quick Commands:**
   ```bash
+  feraterra scan --venue all --direction positive --clip-usd 5000
   feraterra audit 0xYourWalletAddress --venue auto
   feraterra tune 0xYourWalletAddress --venue auto
   feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 35
