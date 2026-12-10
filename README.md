@@ -1,4 +1,4 @@
-# Fera Terra Benchmarks — The "Touch = Fill" Backtest Illusion
+# Fera Terra Benchmarks: The "Touch = Fill" Backtest Illusion (`v1.3.3`)
 
 [![Fera Terra C++23 CI-Gate Demo](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml)
 [![PyPI version](https://img.shields.io/pypi/v/feraterra?color=10b981&label=PyPI%20feraterra)](https://pypi.org/project/feraterra/)
@@ -21,13 +21,13 @@ Fera Terra runs a **native C++23 Price-Time FIFO L3 matching engine** alongside 
 | Scenario (`FED-CUT-YES` News Shock, `140 ms` Cancel Latency) | Naive `Touch = Fill` Paper Sim | Fera Terra C++23 L3 FIFO Engine |
 | :--- | :---: | :---: |
 | **Net Strategy PnL** | `+$154.05` (`38` fills) | `-$244.67` (`24` fills) |
-| **Backtest Illusion Gap** | — | **`$398.72` overstated PnL** |
+| **Backtest Illusion Gap** | Baseline | **`$398.72` overstated PnL** |
 | **Queue-Blocked Non-Fills** | `0` (ignored) | `22+` missed passive fills |
 | **In-Flight Cancel-Lag Snipes** | `0` (ignored) | `9+` toxic adverse pick-offs |
 
 Try dragging cancellation latency live in your browser at **[https://feraterra.app/#playground](https://feraterra.app/#playground)**.
 
-### Two-Book Polymarket `YES + NO < $1.00` Complement Arbitrage Legging Illusion (`v1.1.1+`)
+### Two-Book Polymarket `YES + NO < $1.00` Complement Arbitrage Legging Illusion
 
 Naive arbitrage scripts assume both legs fill atomically whenever `ask_YES + ask_NO < $1.00`. Driving two synchronized `BoundedClaim` books inside one shared-clock C++23 `ArenaShadowClob` against `12 ms` competing snipers (`52` steps, `simultaneous_ioc`, `150 bps` min edge):
 
@@ -42,10 +42,10 @@ Test two-book arbitrage & live Polymarket / Hyperliquid venue books interactivel
 
 ## Reproduce Locally in 15 Seconds (`$0` Free Hobby Tier)
 
-Prebuilt binary wheels ship for **Linux (`x86_64` / `arm64`)**, **macOS (`Apple Silicon + Intel Universal2`)**, and **Windows (`x64`)** — no C++ compiler needed:
+Prebuilt binary wheels ship for **Linux (`x86_64` / `arm64`)**, **macOS (`Apple Silicon + Intel Universal2`)**, and **Windows (`x64`)** with no C++ compiler needed:
 
 ```bash
-pip install feraterra
+pip install -U feraterra
 feraterra doctor
 
 git clone https://github.com/FeraTerra/feraterra-benchmarks.git
@@ -58,7 +58,8 @@ feraterra benchmark \
   --cancel-latency-ms 140 \
   --html-out starter_report.html
 
-# Or import Tardis.dev CSVs / Hyperliquid S3 l2Book archives & replay deterministically:
+# Record a live WebSocket L2 order-book tape and replay deterministically:
+feraterra capture --venue hyperliquid --symbol BTC --duration-sec 20 --out btc_live.trace.jsonl
 feraterra replay \
   --trace traces/polymarket_fed_cut_shock.trace.jsonl \
   --bot bots/passive_skew_mm.py \
@@ -69,7 +70,7 @@ feraterra replay \
 
 ## Live Shadow-CLOB Against Real Venue Data (`127.0.0.1`)
 
-Point your unmodified `py-clob-client` (Polymarket), `hyperliquid-python-sdk`, Rust, Go, or TypeScript bot at `http://127.0.0.1:8085` (`ws://127.0.0.1:8086/ws`) — zero API keys or wallet private keys required:
+Point your unmodified `py-clob-client` (Polymarket), `hyperliquid-python-sdk`, Rust, Go, or TypeScript bot at `http://127.0.0.1:8085` (`ws://127.0.0.1:8086/ws`) with zero API keys or wallet private keys required:
 
 ```bash
 # Hyperliquid live BTC Shadow-CLOB + Diagnostics UI on http://127.0.0.1:8090 ($0 Hobby; pass BTC,ETH,SOL on Pass/Indie/Pro)
@@ -85,6 +86,7 @@ feraterra up --venue polymarket --auto-top-markets 1 --cancel-latency-ms 140
 
 See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this repository for a live GitHub Actions pipeline gating bot pull requests against 5-sigma microstructure crash packs (`feraterra ci-gate`).
 
+- **Setup & Operations Manual:** [https://feraterra.app/docs](https://feraterra.app/docs)
 - **Website & Pricing:** [https://feraterra.app](https://feraterra.app)
 - **PyPI Package:** [https://pypi.org/project/feraterra/](https://pypi.org/project/feraterra/)
 - **Remote HTTP MCP Server:** `claude mcp add --transport http feraterra https://mcp.feraterra.app/mcp`
@@ -92,15 +94,16 @@ See [`.github/workflows/ci-gate.yml`](.github/workflows/ci-gate.yml) in this rep
 
 ---
 
-## Live Market Scanner, `0x` Wallet Auto-Tuner & Two-Book Arb Simulator (`v1.3.0+`)
+## Live Market Scanner, `0x` Whale Copy-Sim & Wallet Auto-Tuner (`v1.3.3+`)
 
 - **Live L2 Book-Walk Funding Carry & Arbitrage Scanner:** [https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)
-- **Browser Execution Audit (Hyperliquid & Polymarket `0x` Wallets — Zero Keys):** [https://feraterra.app/audit](https://feraterra.app/audit)
+- **Browser Execution Audit & `0x` Whale Copy-Sim (Zero Keys):** [https://feraterra.app/audit](https://feraterra.app/audit)
 - **Two-Book Arbitrage & Basis Legging Simulator:** [https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)
 - **CLI Quick Commands:**
   ```bash
   feraterra scan --venue all --direction positive --clip-usd 5000
   feraterra audit 0xYourWalletAddress --venue auto
+  feraterra copy-sim 0xTargetWhaleAddress --venue auto --latency-ms 250,1000,3000
   feraterra tune 0xYourWalletAddress --venue auto
   feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 35
   feraterra guard --venue hyperliquid --symbols BTC --port 8087
