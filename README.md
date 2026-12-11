@@ -1,5 +1,7 @@
 # Fera Terra Benchmarks: The "Touch = Fill" Backtest Illusion (`v1.3.3`)
 
+> **Empirical Study (Dec 2026):** [5 Live 250-Fill Hyperliquid & Polymarket Whale Execution & Copy-Trade Autopsies](WHALE_COPY_TRADING_AUTOPSIES.md) (maker-to-taker fee flips, thin CLOB L2 book-walk slippage, and passive limit-mirror Winner's Curse).
+
 [![Fera Terra C++23 CI-Gate Demo](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/FeraTerra/feraterra-benchmarks/actions/workflows/ci-gate.yml)
 [![PyPI version](https://img.shields.io/pypi/v/feraterra?color=10b981&label=PyPI%20feraterra)](https://pypi.org/project/feraterra/)
 [![Live Sandbox](https://img.shields.io/badge/Live_C%2B%2B23_Sandbox-feraterra.app-38bdf8)](https://feraterra.app/tearsheet)
